@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YT MARKET — YouTube kanal savdosi</title>
+<meta name="theme-color" content="#0d0e14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e14;--s1:#161823;--s2:#1e2130;--bd:#2a2e42;--tx:#f1f2fa;--mut:#8e93b0;--red:#ff2e3e;--red2:#ff6a3d;--amb:#ffc53d;--ok:#2ecc71;--bad:#ff4d5e;--r:16px;--sh:0 14px 40px rgba(0,0,0,.45)}
+[data-theme=light]{--bg:#f3f3f8;--s1:#fff;--s2:#ebebf3;--bd:#dcdce8;--tx:#15162a;--mut:#62667f;--sh:0 14px 36px rgba(40,40,90,.14)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2,h3,.logo{font-family:Unbounded,Manrope,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:66px}
+.logo{font-weight:800;font-size:18px;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+.logo i{width:34px;height:24px;border-radius:7px;background:var(--red);display:grid;place-items:center;font-style:normal}
+.logo i:after{content:"";border-left:9px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.logo b{color:var(--red)}
+.nav nav{display:flex;gap:4px;margin-left:12px;flex:1}
+.nav nav a{padding:8px 14px;border-radius:10px;color:var(--mut);font-weight:600;font-size:14px;transition:.15s}
+.nav nav a:hover,.nav nav a.on{color:var(--tx);background:var(--s2)}
+.nr{display:flex;gap:8px;align-items:center}
+.sel,.ib{background:var(--s1);border:1px solid var(--bd);border-radius:10px;height:38px;padding:0 10px;cursor:pointer}
+.ib{width:38px;display:grid;place-items:center}
+.burger{display:none}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:700;border-radius:12px;padding:12px 20px;background:var(--s2);transition:transform .12s,filter .15s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.p{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;box-shadow:0 8px 24px rgba(255,46,62,.35)}
+.btn.g{background:transparent;border:1px solid var(--bd)}
+.btn.ok{background:var(--ok);color:#06210f}.btn.bad{background:var(--bad);color:#fff}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:10px}.btn.w{width:100%}
+.btn[disabled]{opacity:.5;pointer-events:none}
+/* hero */
+.hero{padding:56px 0 28px}
+.hero h1{font-size:clamp(30px,5.2vw,58px);line-height:1.08;letter-spacing:-.035em;max-width:820px}
+.hero p{color:var(--mut);font-size:18px;max-width:560px;margin-top:16px}
+.player{margin-top:30px;max-width:560px}
+.bar{height:6px;border-radius:6px;background:var(--s2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);border-radius:6px;animation:load 2.4s .3s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes load{to{width:68%}}
+.steps{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px;color:var(--mut);font-size:13px;font-weight:600}
+.steps span:before{content:"●";color:var(--red);margin-right:7px;font-size:9px;vertical-align:middle}
+/* filters */
+.fl{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.in{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;width:100%}
+.in:focus{border-color:var(--red);outline:0}
+.fl .in{width:auto;flex:1;min-width:200px}
+.chip{border:1px solid var(--bd);background:var(--s1);border-radius:12px;padding:0 16px;height:46px;cursor:pointer;font-weight:600}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;padding-bottom:60px}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:color-mix(in srgb,var(--red) 50%,var(--bd))}
+.cv{position:relative;aspect-ratio:16/10;background:var(--s2);overflow:hidden}
+.cv img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover .cv img{transform:scale(1.05)}
+.cv .pl{position:absolute;inset:0;margin:auto;width:54px;height:38px;border-radius:11px;background:rgba(255,46,62,.92);opacity:0;transition:.2s;display:grid;place-items:center}
+.cv .pl:after{content:"";border-left:14px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.card:hover .pl{opacity:1}
+.chipp{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.82);color:#fff;font-weight:800;font-size:14px;padding:4px 9px;border-radius:7px}
+.tags{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:7px;background:rgba(0,0,0,.72);color:#fff}
+.tag.g{background:rgba(46,204,113,.92);color:#04210f}.tag.r{background:rgba(255,77,94,.95)}
+.cb{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{font-size:15px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cb .d{color:var(--mut);font-size:13px}
+.mt{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;font-size:13px;color:var(--mut);font-weight:600}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:70px 0}
+.skel{height:300px;border-radius:var(--r);background:linear-gradient(90deg,var(--s1),var(--s2),var(--s1));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+/* detail */
+.back{display:inline-block;margin:26px 0 16px;color:var(--mut);font-weight:700}
+.det{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;padding-bottom:60px}
+.gal .big{aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;background:var(--s2);border:1px solid var(--bd);cursor:zoom-in}
+.gal .big img{width:100%;height:100%;object-fit:contain;background:#000}
+.th{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.th img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:2px solid transparent;cursor:pointer;opacity:.65}
+.th img.on{border-color:var(--red);opacity:1}
+.det h1{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.03em;line-height:1.15}
+.price{font-family:Unbounded;font-size:34px;font-weight:800;margin:18px 0 4px}
+.price small{font-size:15px;color:var(--mut);font-family:Manrope;font-weight:600}
+.note{color:var(--mut);font-size:13px}
+.facts{margin:22px 0;border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:13px 16px;border-bottom:1px solid var(--bd);background:var(--s1)}
+.facts div:last-child{border:0}.facts span{color:var(--mut)}.facts b{text-align:right}
+.acts{display:flex;gap:10px}.acts .btn:first-child{flex:1}
+.star{width:50px;font-size:22px;padding:0}.star.on{color:var(--amb);border-color:var(--amb)}
+/* forms */
+.box{background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:30px;max-width:520px;margin:40px auto;box-shadow:var(--sh)}
+.box.wd{max-width:760px}
+.box h2{font-size:24px;letter-spacing:-.02em;margin-bottom:6px}.box>p{color:var(--mut);margin-bottom:18px}
+.tabs{display:flex;gap:6px;background:var(--s2);padding:5px;border-radius:13px;margin-bottom:22px;overflow-x:auto}
+.tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--mut);white-space:nowrap}
+.tabs button.on{background:var(--s1);color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+label.f{display:block;margin-bottom:14px;font-size:13px;font-weight:700;color:var(--mut)}
+label.f .in{margin-top:6px;color:var(--tx)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seg{display:flex;gap:8px;margin-top:6px}
+.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:11px;border:1px solid var(--bd);border-radius:11px;cursor:pointer;font-weight:700;background:var(--s2);color:var(--tx)}
+.seg input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--amb)}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.ph label{aspect-ratio:1/1;border:2px dashed var(--bd);border-radius:14px;display:grid;place-items:center;text-align:center;cursor:pointer;overflow:hidden;position:relative;font-size:12px;color:var(--mut);font-weight:700;padding:6px;background:var(--s2)}
+.ph label:hover{border-color:var(--red)}
+.ph input{display:none}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph b{display:block;font-size:26px;color:var(--red)}
+.calc{background:var(--s2);border-radius:12px;padding:14px;margin-bottom:16px;font-size:14px}
+.calc div{display:flex;justify-content:space-between;padding:3px 0}.calc b{font-size:17px}
+.cred{background:var(--s2);border:1px dashed var(--amb);border-radius:14px;padding:16px;margin:14px 0}
+.cred div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}
+.cred code{font-family:ui-monospace,monospace;font-size:19px;font-weight:700;color:var(--amb)}
+.or{text-align:center;color:var(--mut);margin:18px 0;font-size:13px}
+/* cabinet / admin */
+.page{padding:34px 0 70px}.page>h1{font-size:28px;margin-bottom:20px;letter-spacing:-.02em}
+.row{display:flex;gap:16px;align-items:center;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:12px;margin-bottom:12px;flex-wrap:wrap}
+.row img{width:96px;height:62px;object-fit:cover;border-radius:10px;cursor:zoom-in}
+.row .i{flex:1;min-width:180px}.row .i b{display:block}.row .i span{color:var(--mut);font-size:13px}
+.bdg{font-size:12px;font-weight:800;padding:5px 11px;border-radius:20px;background:var(--s2);white-space:nowrap}
+.bdg.approved{background:rgba(46,204,113,.18);color:var(--ok)}.bdg.rejected{background:rgba(255,77,94,.18);color:var(--bad)}
+.bdg.pending,.bdg.processing{background:rgba(255,197,61,.18);color:var(--amb)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:24px}
+.st{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:18px}
+.st span{color:var(--mut);font-size:13px;font-weight:700}.st b{display:block;font-family:Unbounded;font-size:26px;margin-top:4px}
+.st.hl{background:linear-gradient(135deg,var(--red),var(--red2));border:0;color:#fff}.st.hl span{color:#ffe}
+.dist{display:flex;height:14px;border-radius:9px;overflow:hidden;background:var(--s2);margin:6px 0 24px}
+.adm{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.adm .ph3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.adm .ph3 img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;cursor:zoom-in}
+.adm .ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 16px;font-size:14px;margin-bottom:12px}
+.adm .ig span{color:var(--mut)}
+.adm .own{background:var(--s2);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.adm .ac{display:flex;gap:8px;flex-wrap:wrap}
+.tbl{overflow-x:auto;border:1px solid var(--bd);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--s1)}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mut);font-size:12px;background:var(--s2)}
+/* misc */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:100;display:grid;place-items:center;padding:20px}
+.ov img{max-width:100%;max-height:92vh;border-radius:12px}
+.md{background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:28px;max-width:420px;box-shadow:var(--sh)}
+.md h3{margin-bottom:8px}.md p{color:var(--mut);margin-bottom:20px}.md .acts{gap:10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:200;box-shadow:var(--sh);animation:up .25s}
+@keyframes up{from{opacity:0;transform:translate(-50%,12px)}}
+footer{border-top:1px solid var(--bd);padding:22px 0;color:var(--mut);font-size:13px}
+.fw{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cr{padding:6px 14px;border-radius:20px;background:var(--s1);border:1px solid var(--bd);font-weight:600}
+.cr b{color:var(--red);font-family:Unbounded,Manrope,sans-serif;font-weight:700}
+@media(max-width:820px){
+ .det{grid-template-columns:1fr}.two{grid-template-columns:1fr}
+ .burger{display:grid}
+ .nav nav{position:absolute;top:66px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--bd);flex-direction:column;padding:10px 16px;display:none;margin:0}
+ .nav nav.open{display:flex}
+ .box{margin:20px auto;padding:22px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="nav"></div>
+<main id="app"></main>
+<footer><div class="wrap fw"><span>© YT MARKET · <span id="ft"></span></span><span class="cr">Creator: <b>Ikromjon</b></span></div></footer>
+
+<script>
+/* ================= i18n: [uz, ru, en] ================= */
+const L={
+cur:["so'm","сум","UZS"],
+home:["Bosh sahifa","Главная","Home"],post:["E'lon joylash","Разместить","Post ad"],login:["Kirish","Войти","Log in"],
+cabinet:["Kabinet","Кабинет","Account"],admin:["Admin panel","Админ-панель","Admin panel"],logout:["Chiqish","Выйти","Log out"],
+h1:["Tayyor YouTube kanalni xavfsiz sotib oling","Покупайте готовые YouTube-каналы безопасно","Buy ready YouTube channels safely"],
+h1s:["Har bir kanal admin tomonidan tekshirilgan. Savdo admin ishtirokida o'tadi.","Каждый канал проверен админом. Сделка проходит через администратора.","Every channel is checked by an admin. Deals go through an admin."],
+s1:["Admin tekshiruvi","Проверка админом","Admin-verified"],s2:["Savdo admin orqali","Сделка через админа","Deal via admin"],s3:["Tez va oson","Быстро и просто","Fast & easy"],
+search:["Kanal yoki yo'nalish qidirish...","Поиск канала или тематики...","Search channel or niche..."],
+s_new:["Eng yangilari","Сначала новые","Newest"],s_pa:["Narx: arzonidan","Цена: по возрастанию","Price: low to high"],s_pd:["Narx: qimmatidan","Цена: по убыванию","Price: high to low"],s_subs:["Obunachi ko'p","Больше подписчиков","Most subscribers"],
+monet_f:["Monetizatsiyali","С монетизацией","Monetized"],none:["Hozircha tasdiqlangan kanal yo'q","Пока нет одобренных каналов","No approved channels yet"],
+subs:["Obunachilar","Подписчики","Subscribers"],monet:["Monetizatsiya","Монетизация","Monetization"],hist:["Kanal tarixi","История канала","Channel history"],strike:["Strike","Страйк","Strike"],
+dir:["Yo'nalish","Тематика","Niche"],price:["Narxi","Цена","Price"],yes:["Bor","Есть","Yes"],no:["Yo'q","Нет","No"],ha:["Ha","Да","Yes"],
+back:["← Orqaga","← Назад","← Back"],buy:["Sotib olish","Купить","Buy"],buy_t:["Kanalni sotib olish","Покупка канала","Buy this channel"],
+buy_p:["So'rovingiz adminga yuboriladi. Admin siz bilan bog'lanadi va savdoni o'zi ortada turib o'tkazadi.","Ваш запрос уйдёт админу. Он свяжется с вами и проведёт сделку сам.","Your request goes to the admin. They will contact you and handle the deal."],
+buy_ok:["So'rov adminga yuborildi! Tez orada bog'lanadi.","Запрос отправлен админу! Скоро свяжутся.","Request sent to admin! You will be contacted soon."],
+buy_dup:["Bu kanal uchun so'rov oldin yuborilgan","Запрос на этот канал уже отправлен","Request for this channel was already sent"],
+confirm:["Tasdiqlash","Подтвердить","Confirm"],cancel:["Bekor qilish","Отмена","Cancel"],saved:["Saqlandi","Сохранено","Saved"],unsaved:["Saqlanganlardan olindi","Убрано из сохранённых","Removed from saved"],
+fee_in:["Admin xizmati narxga kiritilgan","Комиссия админа включена в цену","Admin fee is included"],
+login_t:["Hisobingizga kiring","Вход в аккаунт","Log in to your account"],reg_t:["Ro'yxatdan o'tish","Регистрация","Sign up"],
+login_f:["Login","Логин","Login"],pass_f:["Parol","Пароль","Password"],name_f:["Ism","Имя","Name"],phone_f:["Telefon raqam","Номер телефона","Phone number"],
+tg_f:["Telegram username","Telegram username","Telegram username"],age_f:["Yosh","Возраст","Age"],
+reg_p:["Ma'lumotlaringizni kiriting — sizga login va parol beriladi.","Введите данные — вам выдадут логин и пароль.","Enter your details — you will get a login and password."],
+reg_btn:["Login va parol olish","Получить логин и пароль","Get login & password"],
+cred_t:["Login va parolingiz tayyor","Ваши логин и пароль готовы","Your login & password are ready"],cred_n:["Ularni saqlab qo'ying — keyin kirish uchun kerak bo'ladi.","Сохраните их — понадобятся для входа.","Save them — you need them to log in."],
+copy:["Nusxa","Копия","Copy"],copied:["Nusxalandi","Скопировано","Copied"],go_login:["Kirishga o'tish","Перейти ко входу","Go to login"],
+or:["yoki","или","or"],comp_t:["Profilingizni to'ldiring","Заполните профиль","Complete your profile"],comp_p:["E'lon berish va sotib olish uchun ma'lumotlar kerak.","Данные нужны для размещения и покупки.","Details are needed to post and buy."],save:["Saqlash","Сохранить","Save"],
+post_t:["Kanalingizni soting","Продайте свой канал","Sell your channel"],post_p:["3 ta skrinshot yuklang va ma'lumotlarni to'ldiring. E'lon admin tasdiqlagach kanalga joylanadi.","Загрузите 3 скриншота и заполните данные. После одобрения админом объявление появится в канале.","Upload 3 screenshots and fill the details. After admin approval your ad goes live."],
+ph1:["YouTube Studio statistikasi","Статистика YouTube Studio","YouTube Studio stats"],ph2:["Kanal bosh sahifasi","Главная страница канала","Channel main page"],ph3:["Monetizatsiya bo'limi","Раздел монетизации","Monetization section"],
+c_name:["Kanal nomi","Название канала","Channel name"],c_dir:["Yo'nalishi (masalan: Gaming)","Тематика (например: Gaming)","Niche (e.g. Gaming)"],c_subs:["Obunachilar (1500 yoki 1.5K)","Подписчики (1500 или 1.5K)","Subscribers (1500 or 1.5K)"],
+c_price:["Siz xohlagan narx (so'm)","Желаемая цена (сум)","Your price (UZS)"],c_final:["E'londagi yakuniy narx","Итоговая цена в объявлении","Final listed price"],c_fee:["Admin xizmati (20%)","Комиссия админа (20%)","Admin fee (20%)"],
+send:["Adminga yuborish","Отправить админу","Send to admin"],sent:["E'lon adminga yuborildi! Tasdiqlansa kanalda va saytda chiqadi.","Объявление отправлено админу! После одобрения появится в канале и на сайте.","Ad sent to admin! If approved it appears in the channel and on the site."],
+my:["Mening e'lonlarim","Мои объявления","My ads"],favs:["Saqlanganlar","Сохранённые","Saved"],prof:["Profil","Профиль","Profile"],
+pending:["Ko'rib chiqilmoqda","На проверке","Under review"],approved:["Tasdiqlangan","Одобрено","Approved"],rejected:["Rad etilgan","Отклонено","Rejected"],processing:["Ko'rib chiqilmoqda","На проверке","Under review"],
+no_ads:["Hali e'lon yo'q","Пока нет объявлений","No ads yet"],no_favs:["Saqlangan kanal yo'q","Нет сохранённых каналов","No saved channels"],
+a_stats:["Statistika","Статистика","Stats"],a_ads:["E'lonlar","Объявления","Ads"],a_users:["Foydalanuvchilar","Пользователи","Users"],a_orders:["Buyurtmalar","Заказы","Orders"],
+all:["Hammasi","Все","All"],approve:["Tasdiqlash","Одобрить","Approve"],reject:["Rad etish","Отклонить","Reject"],del:["O'chirish","Удалить","Delete"],
+k_users:["Foydalanuvchilar","Пользователи","Users"],k_pend:["Kutilayotgan","Ожидают","Pending"],k_appr:["Tasdiqlangan","Одобрено","Approved"],k_rej:["Rad etilgan","Отклонено","Rejected"],
+k_ord:["Sotib olish so'rovlari","Запросы на покупку","Buy requests"],k_fav:["Saqlashlar","Сохранения","Saves"],k_rev:["E'lonlar summasi","Сумма объявлений","Listings total"],k_fee:["Admin daromadi (20%)","Доход админа (20%)","Admin income (20%)"],
+owner:["Egasi","Владелец","Owner"],base:["Asl narx","Исходная цена","Base price"],date:["Sana","Дата","Date"],role:["Rol","Роль","Role"],channel:["Kanal","Канал","Channel"],buyer:["Xaridor","Покупатель","Buyer"],
+confirm_del:["O'chirishni tasdiqlaysizmi?","Подтвердить удаление?","Confirm deletion?"],done:["Bajarildi","Готово","Done"],
+err_generic:["Xatolik yuz berdi","Произошла ошибка","Something went wrong"],err_auth:["Avval tizimga kiring","Сначала войдите","Please log in first"],err_forbidden:["Ruxsat yo'q","Нет доступа","Forbidden"],
+err_creds:["Login yoki parol noto'g'ri","Неверный логин или пароль","Wrong login or password"],err_name:["Ism/nom 2–100 belgi bo'lsin","Имя/название: 2–100 символов","Name must be 2–100 chars"],
+err_phone:["Telefon raqam noto'g'ri","Неверный номер телефона","Invalid phone number"],err_tg:["Telegram username noto'g'ri (4–32 belgi)","Неверный Telegram username (4–32)","Invalid Telegram username (4–32)"],
+err_age:["Yosh noto'g'ri","Неверный возраст","Invalid age"],err_photos:["3 ta rasm kerak (JPG/PNG/WEBP, 10MB gacha)","Нужны 3 фото (JPG/PNG/WEBP, до 10MB)","3 images required (JPG/PNG/WEBP, up to 10MB)"],
+err_price:["Narx yoki tanlovlar noto'g'ri","Неверная цена или выбор","Invalid price or choices"],err_subs:["Obunachilar sonini kiriting","Укажите число подписчиков","Enter subscribers count"],err_dir:["Yo'nalish 2–200 belgi bo'lsin","Тематика: 2–200 символов","Niche must be 2–200 chars"],
+err_limit:["Juda ko'p kutilayotgan e'lon (5 tagacha)","Слишком много ожидающих (до 5)","Too many pending ads (max 5)"],err_noadmin:["Admin topilmadi","Админ не найден","No admin found"],
+err_tg_send:["Adminga yuborib bo'lmadi. Bot tokenini tekshiring","Не удалось отправить админу. Проверьте токен бота","Could not reach admin. Check bot token"],
+err_done:["Bu e'lon allaqachon ko'rib chiqilgan","Объявление уже обработано","Already processed"],err_channel:["Kanalga joylab bo'lmadi. Bot kanalda admin ekanini tekshiring","Не удалось опубликовать. Проверьте, что бот админ канала","Could not post. Make sure the bot is channel admin"],
+err_profile:["Avval profilni to'ldiring","Сначала заполните профиль","Complete your profile first"],err_google:["Google orqali kirib bo'lmadi","Не удалось войти через Google","Google sign-in failed"],
+err_notfound:["Topilmadi","Не найдено","Not found"],err_rate:["Juda ko'p urinish. Birozdan keyin qayta urining","Слишком много попыток. Попробуйте позже","Too many attempts. Try later"]
+};
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s),LG=['uz','ru','en'];
+const S={user:null,cfg:{},lang:localStorage.lang||'uz',theme:localStorage.theme||'dark'};
+const t=k=>{const a=L[k];return a?(a[LG.indexOf(S.lang)]||a[0]):k};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n||0).toLocaleString('en-US').replace(/,/g,' ')+' '+t('cur');
+const app=$('#app');
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2800)}
+async function api(p,o={}){
+  o.credentials='same-origin';
+  if(o.json!==undefined){o.method=o.method||'POST';o.headers={'Content-Type':'application/json'};o.body=JSON.stringify(o.json)}
+  const r=await fetch('/api'+p,o);let d=null;try{d=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(d&&typeof d.detail==='string'?d.detail:'err_generic');
+  return d;
+}
+const fail=e=>toast(t(e.message))
+function zoom(src){const o=document.createElement('div');o.className='ov';o.innerHTML=`<img src="${esc(src)}" alt="">`;o.onclick=()=>o.remove();document.body.append(o)}
+function modal(html){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="md">${html}</div>`;o.onclick=e=>{if(e.target===o)o.remove()};document.body.append(o);return o}
+const go=h=>{location.hash=h}
+
+/* ================= layout ================= */
+function renderNav(){
+  const u=S.user,h=location.hash||'#/';
+  const lk=(href,k)=>`<a href="${href}" class="${h===href||(href!=='#/'&&h.startsWith(href))?'on':''}">${t(k)}</a>`;
+  $('#nav').innerHTML=`<header class="nav"><div class="wrap">
+  <a class="logo" href="#/"><i></i>YT<b>MARKET</b></a>
+  <nav id="mn">${lk('#/','home')}${lk('#/post','post')}${u?lk('#/me','cabinet'):''}${u&&u.role==='admin'?lk('#/admin','admin'):''}${u?`<a href="#" onclick="logout();return false">${t('logout')}</a>`:lk('#/login','login')}</nav>
+  <div class="nr"><select class="sel" aria-label="Language" onchange="setLang(this.value)">${LG.map(l=>`<option value="${l}" ${l===S.lang?'selected':''}>${l.toUpperCase()}</option>`).join('')}</select>
+  <button class="ib" onclick="setTheme()" aria-label="Theme">${S.theme==='dark'?'☀':'☾'}</button>
+  <button class="ib burger" onclick="$('#mn').classList.toggle('open')" aria-label="Menu">☰</button></div></div></header>`;
+  $('#ft').textContent=t('fee_in');document.documentElement.lang=S.lang;
+}
+function setLang(l){S.lang=l;localStorage.lang=l;route()}
+function setTheme(){S.theme=S.theme==='dark'?'light':'dark';localStorage.theme=S.theme;document.documentElement.dataset.theme=S.theme;renderNav()}
+async function logout(){await api('/logout',{method:'POST'});S.user=null;go('#/');route()}
+const need=()=>{if(!S.user){toast(t('err_auth'));go('#/login');return false}return true}
+
+/* ================= router ================= */
+async function route(){
+  document.documentElement.dataset.theme=S.theme;renderNav();
+  const [,p,id]=(location.hash.slice(1)||'/').split('/');window.scrollTo(0,0);
+  try{
+    if(p==='ad')await pDetail(+id);
+    else if(p==='post')await pPost();
+    else if(p==='login')pAuth();
+    else if(p==='profile')pProfile();
+    else if(p==='me')await pMe();
+    else if(p==='admin')await pAdmin();
+    else await pHome();
+  }catch(e){app.innerHTML=`<div class="wrap"><div class="empty">${esc(t(e.message))}</div></div>`}
+}
+window.addEventListener('hashchange',route);
+
+/* ================= cards ================= */
+function card(a){
+  return `<a class="card" href="#/ad/${a.id}"><div class="cv"><img loading="lazy" src="/img/${a.id}/1" alt="" onerror="this.style.display='none'"><div class="pl"></div>
+  <div class="tags">${a.monet?`<span class="tag g">💲 ${t('monet')}</span>`:''}${a.strike?`<span class="tag r">⚠ ${t('strike')}</span>`:''}</div><span class="chipp">${esc(money(a.price))}</span></div>
+  <div class="cb"><h3>${esc(a.name)}</h3><div class="d">${esc(a.direction)}</div><div class="mt"><span>👥 ${esc(a.subs||'—')}</span><span>#${a.id}</span></div></div></a>`;
+}
+/* ================= home ================= */
+const HF={q:'',sort:'new',monet:0};let tmr;
+async function pHome(){
+  app.innerHTML=`<div class="wrap"><section class="hero"><h1>${t('h1')}</h1><p>${t('h1s')}</p>
+  <div class="player"><div class="bar"><i></i></div><div class="steps"><span>${t('s1')}</span><span>${t('s2')}</span><span>${t('s3')}</span></div></div></section>
+  <div class="fl"><input class="in" id="q" placeholder="${t('search')}" value="${esc(HF.q)}">
+  <select class="in" id="so" style="flex:0 0 auto;width:auto">${[['new','s_new'],['pa','s_pa'],['pd','s_pd'],['subs','s_subs']].map(([v,k])=>`<option value="${v}" ${HF.sort===v?'selected':''}>${t(k)}</option>`).join('')}</select>
+  <button class="chip ${HF.monet?'on':''}" id="mo">💲 ${t('monet_f')}</button></div>
+  <div class="grid" id="grid">${'<div class="skel"></div>'.repeat(6)}</div></div>`;
+  $('#q').oninput=e=>{HF.q=e.target.value;clearTimeout(tmr);tmr=setTimeout(loadGrid,300)};
+  $('#so').onchange=e=>{HF.sort=e.target.value;loadGrid()};
+  $('#mo').onclick=e=>{HF.monet=HF.monet?0:1;e.currentTarget.classList.toggle('on');loadGrid()};
+  loadGrid();
+}
+async function loadGrid(){
+  const d=await api(`/ads?q=${encodeURIComponent(HF.q)}&sort=${HF.sort}&monet=${HF.monet}`);const g=$('#grid');if(!g)return;
+  g.innerHTML=d.length?d.map(card).join(''):`<div class="empty">${t('none')}</div>`;
+}
+/* ================= detail ================= */
+async function pDetail(id){
+  const a=await api('/ads/'+id);
+  const f=(k,v)=>`<div><span>${t(k)}</span><b>${v}</b></div>`;
+  app.innerHTML=`<div class="wrap"><a class="back" href="#/">${t('back')}</a><div class="det">
+  <div class="gal"><div class="big" onclick="zoom($('#bg').src)"><img id="bg" src="/img/${id}/1" alt=""></div>
+  <div class="th">${[1,2,3].map(n=>`<img src="/img/${id}/${n}" class="${n===1?'on':''}" onclick="$('#bg').src=this.src;document.querySelectorAll('.th img').forEach(i=>i.classList.toggle('on',i===this))" alt="">`).join('')}</div></div>
+  <div><h1>${esc(a.name)}</h1><div class="price">${esc(money(a.price))}</div><div class="note">${t('fee_in')}</div>
+  <div class="facts">${f('dir',esc(a.direction))}${f('subs',esc(a.subs||'—'))}${f('monet',a.monet?'✅ '+t('yes'):'❌ '+t('no'))}${f('hist',a.hist?'✅ '+t('yes'):'❌ '+t('no'))}${f('strike',a.strike?'⛔ '+t('yes'):'✅ '+t('no'))}${f('date',esc(a.date))}</div>
+  <div class="acts"><button class="btn p" onclick="buy(${id})">🛒 ${t('buy')}</button><button class="btn g star ${a.fav?'on':''}" id="st" onclick="fav(${id})" aria-label="${t('favs')}">${a.fav?'★':'☆'}</button></div></div></div></div>`;
+}
+async function fav(id){
+  if(!need())return;
+  try{const r=await api('/fav/'+id,{method:'POST'});const b=$('#st');b.classList.toggle('on',r.fav);b.textContent=r.fav?'★':'☆';toast(t(r.fav?'saved':'unsaved'))}catch(e){fail(e)}
+}
+function buy(id){
+  if(!need())return;
+  if(!S.user.complete){go('#/profile');return}
+  const m=modal(`<h3>${t('buy_t')}</h3><p>${t('buy_p')}</p><div class="acts"><button class="btn p" id="by">${t('confirm')}</button><button class="btn g" id="bn">${t('cancel')}</button></div>`);
+  m.querySelector('#bn').onclick=()=>m.remove();
+  m.querySelector('#by').onclick=async()=>{try{const r=await api('/buy/'+id,{method:'POST'});m.remove();toast(t(r.dup?'buy_dup':'buy_ok'))}catch(e){m.remove();fail(e)}};
+}
+/* ================= auth ================= */
+let AT='login';
+function credBox(c){
+  return `<h2>${t('cred_t')}</h2><p>${t('cred_n')}</p><div class="cred"><div><span>${t('login_f')}</span><code>${esc(c.login)}</code><button class="btn sm" onclick="cp('${esc(c.login)}')">${t('copy')}</button></div>
+  <div><span>${t('pass_f')}</span><code>${esc(c.password)}</code><button class="btn sm" onclick="cp('${esc(c.password)}')">${t('copy')}</button></div></div>
+  <a class="btn p w" href="#/login" onclick="AT='login'">${t('go_login')}</a>`;
+}
+function cp(s){navigator.clipboard&&navigator.clipboard.writeText(s);toast(t('copied'))}
+const profFields=u=>`<label class="f">${t('name_f')}<input class="in" name="name" required maxlength="60" value="${esc(u?.name||'')}"></label>
+  <div class="two"><label class="f">${t('phone_f')}<input class="in" name="phone" required placeholder="+998 90 123 45 67" value="${esc(u?.phone||'')}"></label>
+  <label class="f">${t('age_f')}<input class="in" name="age" type="number" min="12" max="100" required value="${esc(u?.age||'')}"></label></div>
+  <label class="f">${t('tg_f')}<input class="in" name="tg" required placeholder="@username" value="${esc(u?.tg?'@'+u.tg:'')}"></label>`;
+function pAuth(){
+  if(S.user){go('#/me');return}
+  app.innerHTML=`<div class="wrap"><div class="box"><div class="tabs"><button class="${AT==='login'?'on':''}" onclick="AT='login';pAuth()">${t('login')}</button><button class="${AT==='reg'?'on':''}" onclick="AT='reg';pAuth()">${t('reg_t')}</button></div><div id="ab"></div></div></div>`;
+  const ab=$('#ab');
+  if(AT==='login'){
+    ab.innerHTML=`<h2>${t('login_t')}</h2><br><form id="fm"><label class="f">${t('login_f')}<input class="in" name="login" required autocomplete="username"></label>
+    <label class="f">${t('pass_f')}<input class="in" name="password" type="password" required autocomplete="current-password"></label><button class="btn p w">${t('login')}</button></form>`;
+    $('#fm').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+      try{S.user=await api('/login',{json:d});go(S.user.role==='admin'?'#/admin':'#/me');route()}catch(x){fail(x)}};
+  }else{
+    ab.innerHTML=`<h2>${t('reg_t')}</h2><p>${t('reg_p')}</p><form id="fm">${profFields()}<button class="btn p w">${t('reg_btn')}</button></form>`;
+    $('#fm').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+      try{const c=await api('/register',{json:d});ab.innerHTML=credBox(c)}catch(x){fail(x)}};
+  }
+  if(S.cfg.google){
+    ab.insertAdjacentHTML('beforeend',`<div class="or">— ${t('or')} —</div><div id="gb" style="display:flex;justify-content:center"></div>`);
+    loadGoogle(()=>{google.accounts.id.initialize({client_id:S.cfg.google,callback:async r=>{
+      try{S.user=await api('/google',{json:{credential:r.credential}});go(S.user.complete?'#/me':'#/profile');route()}catch(x){fail(x)}}});
+      google.accounts.id.renderButton($('#gb'),{theme:'filled_blue',size:'large',width:300,text:'continue_with'})});
+  }
+}
+function loadGoogle(cb){
+  if(window.google&&google.accounts)return cb();
+  const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=cb;document.head.append(s);
+}
+function pProfile(){
+  if(!need())return;
+  app.innerHTML=`<div class="wrap"><div class="box"><h2>${t('comp_t')}</h2><p>${t('comp_p')}</p><form id="fm">${profFields(S.user)}<button class="btn p w">${t('save')}</button></form></div></div>`;
+  $('#fm').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+    try{const r=await api('/profile',{json:d});S.user=await api('/me');
+      if(r.login){$('.box').innerHTML=credBox(r)}else{toast(t('saved'));go('#/me')}}catch(x){fail(x)}};
+}
+/* ================= post ad ================= */
+async function pPost(){
+  if(!need())return;if(!S.user.complete){go('#/profile');return}
+  const seg=(n)=>`<div class="seg"><label><input type="radio" name="${n}" value="1" required><span>${t('ha')}</span></label><label><input type="radio" name="${n}" value="0"><span>${t('no')}</span></label></div>`;
+  app.innerHTML=`<div class="wrap"><div class="box wd"><h2>${t('post_t')}</h2><p>${t('post_p')}</p><form id="fm">
+  <div class="ph">${[1,2,3].map(n=>`<label><input type="file" name="photo${n}" accept="image/jpeg,image/png,image/webp" required data-n="${n}"><div><b>＋</b>${t('ph'+n)}</div></label>`).join('')}</div>
+  <div class="two"><label class="f">${t('c_name')}<input class="in" name="name" required minlength="2" maxlength="100"></label>
+  <label class="f">${t('c_dir')}<input class="in" name="direction" required minlength="2" maxlength="200"></label></div>
+  <label class="f">${t('c_subs')}<input class="in" name="subscribers" required maxlength="20"></label>
+  <div class="two"><label class="f">${t('hist')}${seg('history')}</label><label class="f">${t('monet')}${seg('monetization')}</label></div>
+  <label class="f">${t('strike')}${seg('strike')}</label>
+  <label class="f">${t('c_price')}<input class="in" name="price" id="pr" inputmode="numeric" required placeholder="1000000"></label>
+  <div class="calc"><div><span>${t('c_fee')}</span><span id="cf">0</span></div><div><span>${t('c_final')}</span><b id="cn">0</b></div></div>
+  <button class="btn p w" id="sb">${t('send')}</button></form></div></div>`;
+  document.querySelectorAll('.ph input').forEach(i=>i.onchange=()=>{const f=i.files[0];if(!f)return;
+    if(f.size>8*1024*1024){i.value='';toast(t('err_photos'));return}
+    const l=i.closest('label');l.querySelector('img')?.remove();const im=document.createElement('img');im.src=URL.createObjectURL(f);l.append(im)});
+  $('#pr').oninput=e=>{const v=parseInt(e.target.value.replace(/\D/g,''))||0,fin=Math.round(v*1.2);$('#cf').textContent=money(fin-v);$('#cn').textContent=money(fin)};
+  $('#fm').onsubmit=async e=>{e.preventDefault();const b=$('#sb');b.disabled=true;
+    try{await api('/ads',{method:'POST',body:new FormData(e.target)});toast(t('sent'));go('#/me')}catch(x){fail(x);b.disabled=false}};
+}
+/* ================= cabinet ================= */
+let MT='my';
+async function pMe(){
+  if(!need())return;const u=S.user;
+  app.innerHTML=`<div class="wrap page"><h1>${esc(u.name||u.email||u.login)}</h1><div class="tabs" style="max-width:480px">${[['my','my'],['favs','favs'],['prof','prof']].map(([k,l])=>`<button class="${MT===k?'on':''}" onclick="MT='${k}';pMe()">${t(l)}</button>`).join('')}</div><div id="mb"></div></div>`;
+  const mb=$('#mb');
+  clearInterval(window._pt);
+  if(MT==='my'){
+    window._pt=setInterval(()=>{if(location.hash==='#/me'&&MT==='my')pMe();else clearInterval(window._pt)},8000);
+    const d=await api('/my/ads');
+    mb.innerHTML=(d.length?d.map(a=>`<div class="row"><img src="/img/${a.id}/1" onclick="zoom(this.src)" alt=""><div class="i"><b>${esc(a.name)}</b><span>${esc(money(a.price))} · #${a.id}</span></div><span class="bdg ${a.status}">${t(a.status)}</span>${a.status==='approved'?`<a class="btn sm" href="#/ad/${a.id}">→</a>`:''}</div>`).join(''):`<div class="empty">${t('no_ads')}</div>`)+`<a class="btn p" href="#/post">＋ ${t('post')}</a>`;
+  }else if(MT==='favs'){
+    const d=await api('/favs');mb.innerHTML=d.length?`<div class="grid">${d.map(card).join('')}</div>`:`<div class="empty">${t('no_favs')}</div>`;
+  }else{
+    mb.innerHTML=`<div class="facts" style="max-width:480px">${[['login_f',u.login],['name_f',u.name],['phone_f',u.phone],['tg_f',u.tg?'@'+u.tg:''],['age_f',u.age],['Email',u.email]].filter(x=>x[1]).map(([k,v])=>`<div><span>${L[k]?t(k):k}</span><b>${esc(v)}</b></div>`).join('')}</div><a class="btn" href="#/profile">✎ ${t('save')}</a>`;
+  }
+}
+/* ================= admin ================= */
+let AB='stats',AF='pending';
+async function pAdmin(){
+  if(!S.user||S.user.role!=='admin'){go('#/login');return}
+  app.innerHTML=`<div class="wrap page"><h1>${t('admin')}</h1><div class="tabs">${[['stats','a_stats'],['ads','a_ads'],['users','a_users'],['orders','a_orders']].map(([k,l])=>`<button class="${AB===k?'on':''}" onclick="AB='${k}';pAdmin()">${t(l)}</button>`).join('')}</div><div id="ab"></div></div>`;
+  const b=$('#ab');
+  if(AB==='stats'){
+    const s=await api('/admin/stats'),tot=(s.pending+s.approved+s.rejected)||1;
+    b.innerHTML=`<div class="stats">${[['k_users',s.users],['k_pend',s.pending],['k_appr',s.approved],['k_rej',s.rejected],['k_ord',s.orders],['k_fav',s.favs]].map(([k,v])=>`<div class="st"><span>${t(k)}</span><b>${v}</b></div>`).join('')}
+    <div class="st hl"><span>${t('k_rev')}</span><b style="font-size:19px">${money(s.revenue)}</b></div><div class="st hl"><span>${t('k_fee')}</span><b style="font-size:19px">${money(s.fee)}</b></div></div>
+    <div class="dist">${[[s.approved,'var(--ok)'],[s.pending,'var(--amb)'],[s.rejected,'var(--bad)']].map(([v,c])=>`<i style="width:${v/tot*100}%;background:${c}"></i>`).join('')}</div>`;
+  }else if(AB==='ads'){
+    b.innerHTML=`<div class="tabs" style="max-width:520px">${[['pending','pending'],['approved','approved'],['rejected','rejected'],['all','all']].map(([k,l])=>`<button class="${AF===k?'on':''}" onclick="AF='${k}';pAdmin()">${t(l)}</button>`).join('')}</div><div id="al"></div>`;
+    const d=await api('/admin/ads?status='+AF);
+    $('#al').innerHTML=d.length?d.map(a=>{const o=a.owner,f=(k,v)=>`<div><span>${t(k)}:</span> <b>${v}</b></div>`;
+      return `<div class="adm"><div class="ph3">${[1,2,3].map(n=>`<img src="/img/${a.id}/${n}" onclick="zoom(this.src)" alt="">`).join('')}</div>
+      <div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:10px"><h3 style="font-size:17px">#${a.id} · ${esc(a.name)}</h3><span class="bdg ${a.status}">${t(a.status)}</span></div>
+      <div class="ig">${f('dir',esc(a.direction))}${f('subs',esc(a.subs))}${f('monet',a.monet?t('yes'):t('no'))}${f('hist',a.hist?t('yes'):t('no'))}${f('strike',a.strike?t('yes'):t('no'))}${f('base',money(a.base))}${f('price',money(a.price))}${f('date',esc(a.date))}</div>
+      <div class="own">👤 ${t('owner')}: <b>${esc(o.name)}</b>${o.phone?` · ${esc(o.phone)} · <a href="https://t.me/${esc(o.tg)}" target="_blank" rel="noopener">@${esc(o.tg)}</a> · ${esc(o.age)}`:` · ID ${esc(o.tgid)}`}</div>
+      <div class="ac">${a.status==='pending'?`<button class="btn ok sm" onclick="decide(${a.id},'approve')">✅ ${t('approve')}</button><button class="btn bad sm" onclick="decide(${a.id},'reject')">❌ ${t('reject')}</button>`:''}<button class="btn g sm" onclick="decide(${a.id},'delete')">🗑 ${t('del')}</button></div></div>`}).join(''):`<div class="empty">${t('no_ads')}</div>`;
+  }else if(AB==='users'){
+    const d=await api('/admin/users');
+    b.innerHTML=`<div class="tbl"><table><tr><th>ID</th><th>${t('login_f')}</th><th>${t('name_f')}</th><th>${t('phone_f')}</th><th>Telegram</th><th>${t('age_f')}</th><th>Email</th><th>${t('a_ads')}</th><th>${t('role')}</th></tr>${d.map(u=>`<tr><td>${u.id}</td><td>${esc(u.login||'—')}</td><td>${esc(u.name)}</td><td>${esc(u.phone)}</td><td>${u.tg?'@'+esc(u.tg):''}</td><td>${esc(u.age)}</td><td>${esc(u.email)}</td><td>${u.ads}</td><td>${esc(u.role)}</td></tr>`).join('')}</table></div>`;
+  }else{
+    const d=await api('/admin/orders');
+    b.innerHTML=d.length?`<div class="tbl"><table><tr><th>#</th><th>${t('date')}</th><th>${t('channel')}</th><th>${t('price')}</th><th>${t('buyer')}</th><th>${t('phone_f')}</th><th>Telegram</th></tr>${d.map(o=>`<tr><td>${o.id}</td><td>${esc(o.created_at)}</td><td><a href="#/ad/${o.ad_id}">${esc(o.channel_name||'#'+o.ad_id)}</a></td><td>${o.final_price?esc(money(o.final_price)):''}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td><a href="https://t.me/${esc(o.tg)}" target="_blank" rel="noopener">@${esc(o.tg)}</a></td></tr>`).join('')}</table></div>`:`<div class="empty">—</div>`;
+  }
+}
+async function decide(id,act){
+  if(act==='delete'&&!confirm(t('confirm_del')))return;
+  try{await api(`/admin/ads/${id}/${act}`,{method:'POST'});toast(t('done'));pAdmin()}catch(e){fail(e)}
+}
+/* ================= start ================= */
+(async()=>{
+  try{S.cfg=await api('/config')}catch(e){}
+  try{S.user=await api('/me')}catch(e){}
+  route();
+})();
+</script>
+</body>
+</html>
